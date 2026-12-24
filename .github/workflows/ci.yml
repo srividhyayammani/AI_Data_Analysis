@@ -22,6 +22,6 @@ jobs:
       - name: Install dependencies
         run: python -m pip install -r requirements-dev.txt
       - name: Compile Python source
-        run: python -m compileall -q dashboard.py eda.py main.py voice.py apps.py
+        run: python -m compileall -q dashboard.py dashboard_utils.py eda.py main.py voice.py apps.py
       - name: Run unit tests
         run: pytest -q tests
