@@ -23,7 +23,13 @@ def normalize_amazon_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
             result[column] = pd.to_numeric(cleaned, errors="coerce")
     for column in numeric_columns:
         if column in result.columns:
-            result[column] = pd.to_numeric(result[column], errors="coerce")
+            cleaned = (
+                result[column].astype("string")
+                .str.replace(",", "", regex=False)
+                .str.replace("%", "", regex=False)
+                .str.strip()
+            )
+            result[column] = pd.to_numeric(cleaned, errors="coerce")
     return result
 
 
