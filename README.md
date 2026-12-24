@@ -7,10 +7,11 @@ An interactive exploratory data analysis (EDA) application built with Python, pa
 ## Dashboard features
 
 - Upload a CSV file directly in the browser; no machine-specific dataset path is required.
-- Inspect row count, column count, duplicate rows and column data types.
-- Review missing-value counts and percentages.
+- Inspect row count, column count and duplicate rows.
+- Review each column's data type, missing-value count/percentage and unique-value count.
+- Download a reusable CSV data-quality report.
 - View descriptive statistics for numeric columns.
-- Explore numeric and categorical column distributions.
+- Explore numeric columns with histogram bins and categorical columns with their most frequent values.
 - Compare two numeric columns with a scatter chart.
 - Handle unreadable and empty CSV files with clear messages.
 
@@ -53,7 +54,7 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-Tests cover reusable chart helpers, dataset loading and numeric-field normalization. GitHub Actions runs Python syntax checks and the unit tests on pushes to the portfolio branch and on pull requests targeting `main`.
+Tests cover reusable chart helpers, data-quality reporting, column distributions, dataset loading and numeric-field normalization. GitHub Actions runs Python syntax checks and the unit tests on pushes to the portfolio branch and on pull requests targeting `main`.
 
 ## Optional voice assistant
 
@@ -71,11 +72,12 @@ The voice assistant expects an Amazon-style CSV with columns such as `rating`, `
 | File | Purpose |
 |---|---|
 | `dashboard.py` | Main Streamlit CSV-upload EDA application |
+| `dashboard_utils.py` | Reusable data-quality and distribution helpers |
 | `eda.py` | Reusable Matplotlib and Seaborn chart functions |
 | `main.py` | Optional voice-controlled analysis entry point and CSV loader |
 | `voice.py` | Microphone input and text-to-speech helpers |
 | `apps.py` | Optional desktop application shortcuts |
-| `tests/` | Automated tests for chart helpers and dataset loading |
+| `tests/` | Automated tests for chart helpers, data quality and dataset loading |
 | `requirements.txt` | Core dashboard dependencies |
 | `requirements-dev.txt` | Core and test dependencies |
 | `requirements-voice.txt` | Optional voice dependencies |
