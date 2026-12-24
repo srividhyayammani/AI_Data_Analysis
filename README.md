@@ -30,7 +30,7 @@ Activate the environment:
 
 ```bash
 # Windows PowerShell
-.venv\\Scripts\\Activate.ps1
+.venv\Scripts\Activate.ps1
 
 # macOS / Linux
 source .venv/bin/activate
