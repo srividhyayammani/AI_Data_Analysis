@@ -7,15 +7,6 @@ from main import load_dataset
 def test_load_dataset_normalizes_currency_and_numeric_columns(tmp_path):
     csv_path = tmp_path / "products.csv"
     csv_path.write_text(
-        "product_name,actual_price,discounted_price,rating\n"
-        "A,₹1,299,999,4.5\n"
-        "B,₹2,499,1,999,invalid\n",
-        encoding="utf-8",
-    )
-
-    # Commas inside unquoted currency values are not valid CSV fields;
-    # use quoted values to preserve each price as one column.
-    csv_path.write_text(
         'product_name,actual_price,discounted_price,rating\n'
         'A,"₹1,299","₹999",4.5\n'
         'B,"₹2,499","₹1,999",invalid\n',
