@@ -1,6 +1,7 @@
 """Reusable data-quality and column-distribution helpers for the dashboard."""
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
 
@@ -36,6 +37,8 @@ def get_column_distribution(
 
     values = df[column].dropna()
     if is_numeric_dtype(df[column]):
+        # Infinite values cannot be placed into finite histogram bins.
+        values = values[np.isfinite(values)]
         if values.empty:
             return pd.Series(dtype="int64", name="count")
         if values.nunique() > 1:
