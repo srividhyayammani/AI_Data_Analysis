@@ -53,7 +53,7 @@ python -m pip install -r requirements-dev.txt
 pytest -q
 ```
 
-GitHub Actions runs Python syntax checks and the unit tests on pushes to the portfolio branch and on pull requests targeting `main`.
+Tests cover reusable chart helpers, dataset loading and numeric-field normalization. GitHub Actions runs Python syntax checks and the unit tests on pushes to the portfolio branch and on pull requests targeting `main`.
 
 ## Optional voice assistant
 
@@ -72,10 +72,10 @@ The voice assistant expects an Amazon-style CSV with columns such as `rating`, `
 |---|---|
 | `dashboard.py` | Main Streamlit CSV-upload EDA application |
 | `eda.py` | Reusable Matplotlib and Seaborn chart functions |
-| `main.py` | Optional voice-controlled analysis entry point |
+| `main.py` | Optional voice-controlled analysis entry point and CSV loader |
 | `voice.py` | Microphone input and text-to-speech helpers |
 | `apps.py` | Optional desktop application shortcuts |
-| `tests/` | Automated tests for chart helpers and input validation |
+| `tests/` | Automated tests for chart helpers and dataset loading |
 | `requirements.txt` | Core dashboard dependencies |
 | `requirements-dev.txt` | Core and test dependencies |
 | `requirements-voice.txt` | Optional voice dependencies |
