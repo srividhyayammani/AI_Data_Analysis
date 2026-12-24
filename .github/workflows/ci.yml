@@ -24,4 +24,4 @@ jobs:
       - name: Compile Python source
         run: python -m compileall -q dashboard.py eda.py main.py voice.py apps.py
       - name: Run unit tests
-        run: pytest -q
+        run: pytest -q tests
