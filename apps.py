@@ -24,15 +24,17 @@ def open_chrome():
 
 
 def open_notepad():
+    """Open the default basic text editor for the current operating system."""
     if platform.system() == "Windows":
         _launch_first_available(["notepad"])
     elif platform.system() == "Darwin":
         subprocess.Popen(["open", "-a", "TextEdit"])
     else:
-        _launch_first_available(["gedit", " mousepad", "xed", "nano"])
+        _launch_first_available(["gedit", "mousepad", "xed", "nano"])
 
 
 def open_calculator():
+    """Open a calculator application when one is installed."""
     if platform.system() == "Windows":
         _launch_first_available(["calc"])
     elif platform.system() == "Darwin":
@@ -42,4 +44,5 @@ def open_calculator():
 
 
 def open_youtube():
+    """Open YouTube in the default browser."""
     webbrowser.open("https://www.youtube.com")
