@@ -56,6 +56,16 @@ pytest -q
 
 Tests cover reusable chart helpers, data-quality reporting, column distributions, dataset loading and numeric-field normalization. GitHub Actions runs Python syntax checks and the unit tests on pushes to the portfolio branch and on pull requests targeting `main`.
 
+## Built-in synthetic sample
+
+The dashboard includes `data/synthetic_amazon_sample.csv`, a small fictional Amazon-style product dataset. Choose **Built-in synthetic Amazon sample** in the dashboard to test the preview, data-quality report, numeric summary and charts without uploading a file. The sample is generated for software testing only; it is not scraped from Amazon and must not be presented as real customer or sales data.
+
+Regenerate the sample (optional):
+
+```bash
+python scripts/generate_synthetic_amazon.py
+```
+
 ## Optional voice assistant
 
 The voice assistant is experimental, separate from the dashboard and not required to run it. It uses a microphone, speech recognition, text-to-speech and desktop shortcuts.
