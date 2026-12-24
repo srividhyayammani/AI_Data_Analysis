@@ -53,3 +53,19 @@ def test_distribution_rejects_unknown_column_and_invalid_limits():
         get_column_distribution(frame, "missing")
     with pytest.raises(ValueError, match="positive"):
         get_column_distribution(frame, "x", bins=0)
+
+
+def test_numeric_distribution_ignores_infinite_values():
+    frame = pd.DataFrame({"amount": [1.0, 2.0, float("inf"), float("-inf")]})
+
+    distribution = get_column_distribution(frame, "amount", bins=5)
+
+    assert distribution.sum() == 2
+
+
+def test_numeric_distribution_returns_empty_when_only_infinite_values():
+    frame = pd.DataFrame({"amount": [float("inf"), float("-inf")]})
+
+    distribution = get_column_distribution(frame, "amount")
+
+    assert distribution.empty
