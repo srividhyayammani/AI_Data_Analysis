@@ -5,7 +5,6 @@ from pathlib import Path
 
 import pandas as pd
 
-from voice import take_command, speak
 from eda import (
     show_histogram, show_heatmap, show_scatter, show_bar,
     show_pie, show_box, show_line,
@@ -14,6 +13,7 @@ from apps import open_chrome, open_notepad, open_calculator, open_youtube
 
 
 def load_dataset(csv_path):
+    """Load an Amazon-style CSV and normalize common numeric fields."""
     path = Path(csv_path).expanduser()
     if not path.is_file():
         raise FileNotFoundError(
@@ -34,6 +34,9 @@ def load_dataset(csv_path):
 
 def run_assistant(df):
     """Run the experimental voice-driven data exploration loop."""
+    # Audio packages are optional; importing this module must not require them.
+    from voice import take_command, speak
+
     speak("Voice assistant is ready. Say help to hear available commands.")
     while True:
         command = take_command()
