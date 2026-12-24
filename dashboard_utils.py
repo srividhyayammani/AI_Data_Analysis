@@ -1,9 +1,30 @@
-"""Reusable data-quality and column-distribution helpers for the dashboard."""
+"""Reusable data-quality, normalization and distribution helpers."""
 from __future__ import annotations
 
 import numpy as np
 import pandas as pd
 from pandas.api.types import is_numeric_dtype
+
+
+def normalize_amazon_numeric_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Return a copy with common Amazon-style numeric fields parsed safely."""
+    result = df.copy()
+    currency_columns = ("actual_price", "discounted_price")
+    numeric_columns = ("rating", "rating_count", "discount_percentage")
+    for column in currency_columns:
+        if column in result.columns:
+            cleaned = (
+                result[column].astype("string")
+                .str.replace("₹", "", regex=False)
+                .str.replace(",", "", regex=False)
+                .str.replace("%", "", regex=False)
+                .str.strip()
+            )
+            result[column] = pd.to_numeric(cleaned, errors="coerce")
+    for column in numeric_columns:
+        if column in result.columns:
+            result[column] = pd.to_numeric(result[column], errors="coerce")
+    return result
 
 
 def build_data_quality_report(df: pd.DataFrame) -> pd.DataFrame:
@@ -37,7 +58,6 @@ def get_column_distribution(
 
     values = df[column].dropna()
     if is_numeric_dtype(df[column]):
-        # Infinite values cannot be placed into finite histogram bins.
         values = values[np.isfinite(values)]
         if values.empty:
             return pd.Series(dtype="int64", name="count")
